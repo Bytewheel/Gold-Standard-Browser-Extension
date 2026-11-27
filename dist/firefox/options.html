@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gold Standard settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <h1>Gold Standard settings</h1>
+  <p class="muted">Prices on web pages are shown as decimal troy ounces of gold and/or as fractions of your work time and salary. Settings are stored locally in your browser.</p>
+
+  <div id="saveBar" class="row" style="position:sticky;top:0;background:#fffdf8;padding:8px 0;z-index:5;border-bottom:1px solid var(--line)">
+    <button id="saveBtn" class="primary">Save settings</button>
+    <button id="resetBtn" class="ghost">Reset to defaults</button>
+    <span id="savedNote" class="muted"></span>
+  </div>
+
+  <div class="card">
+    <h2>1. How prices appear</h2>
+    <div class="mode-grid" id="modeGrid">
+      <div class="mode-card" data-mode="inline">
+        <label><input type="radio" name="displayMode" value="inline"> Inline suffix</label>
+        <div class="pros">Always visible, no interaction needed; best coverage.</div>
+        <div class="cons">Visually busiest; can clutter dense price tables.</div>
+      </div>
+      <div class="mode-card" data-mode="tooltip">
+        <label><input type="radio" name="displayMode" value="tooltip"> Hover tooltip</label>
+        <div class="pros">Keeps pages clean; full breakdown on demand; keyboard focus works.</div>
+        <div class="cons">Not discoverable at a glance; unusable on touch without long-press.</div>
+      </div>
+      <div class="mode-card" data-mode="chip">
+        <label><input type="radio" name="displayMode" value="chip"> Click-to-reveal chip</label>
+        <div class="pros">Small marker, details only when wanted; touch-friendly.</div>
+        <div class="cons">Requires a click per price; markers still alter the page.</div>
+      </div>
+      <div class="mode-card" data-mode="panel">
+        <label><input type="radio" name="displayMode" value="panel"> Floating panel</label>
+        <div class="pros">One tidy list for a whole page; good for comparison shopping.</div>
+        <div class="cons">Detached from the original prices; panel can cover content.</div>
+      </div>
+      <div class="mode-card" data-mode="selection">
+        <label><input type="radio" name="displayMode" value="selection"> Selection / right-click only</label>
+        <div class="pros">Zero automatic page changes; maximum precision and privacy.</div>
+        <div class="cons">No ambient awareness; you must select each price yourself.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <label><input type="checkbox" id="enabled"> Enable annotation</label>
+      <label><input type="checkbox" id="showGold"> Show gold (oz)</label>
+      <label><input type="checkbox" id="showGrams"> Also grams</label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="showTime"> Show work time</label>
+      <label><input type="checkbox" id="showPaycheck"> Show paychecks</label>
+      <label><input type="checkbox" id="showYearly"> Show % of yearly salary</label>
+    </div>
+    <div class="row">
+      <label for="timeStyle">Time format</label>
+      <select id="timeStyle">
+        <option value="smart">Smart (h/m or days)</option>
+        <option value="hms">Hours + minutes</option>
+        <option value="decimal">Decimal hours</option>
+        <option value="workdays">Work days</option>
+      </select>
+      <label for="goldDecimals">Gold decimals</label>
+      <input type="number" id="goldDecimals" min="0" max="8" step="1">
+    </div>
+    <div class="row">
+      <label for="minAmount">Ignore prices below</label>
+      <input type="number" id="minAmount" min="0" step="0.01">
+      <label for="maxPerPage">Max annotations per page</label>
+      <input type="number" id="maxPerPage" min="1" max="5000" step="1">
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="detectBareLabels"> Detect bare numbers after “price:”, “cost:”, “total:”</label>
+    </div>
+    <p class="muted">Pros/cons of each display mode are shown on the cards above. Start with <strong>inline</strong> for the most discoverable experience, or <strong>tooltip</strong>/<strong>chip</strong> for a cleaner page.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Currency &amp; gold price</h2>
+    <div class="row">
+      <label for="currency">Your currency</label>
+      <select id="currency"></select>
+      <label for="dollarAs">Treat bare “$” as</label>
+      <select id="dollarAs">
+        <option value="user">Your currency</option>
+        <option value="USD">USD</option>
+      </select>
+    </div>
+
+    <h3>Gold price sources (tried in order)</h3>
+    <div class="row">
+      <label><input type="checkbox" id="gp_goldApi"> gold-api.com <span class="muted">(keyless, spot XAU/USD)</span></label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="gp_currencyApi"> currency-api via jsDelivr <span class="muted">(XAU/USD cross-rate)</span></label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="gp_manual"> Manual USD fallback</label>
+      <input type="number" id="manualGoldPriceUsd" min="0" step="0.01" placeholder="e.g. 3650">
+    </div>
+
+    <h3>FX rate sources (merged; first success wins per currency)</h3>
+    <div class="row">
+      <label><input type="checkbox" id="fxp_frankfurter"> frankfurter.dev <span class="muted">(ECB-based, ~30 currencies)</span></label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="fxp_erApi"> open.er-api.com <span class="muted">(broad, keyless)</span></label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="fxp_currencyApi"> currency-api via jsDelivr <span class="muted">(broad, keyless)</span></label>
+    </div>
+
+    <div class="row">
+      <label for="refreshMinutes">Refresh interval (minutes)</label>
+      <input type="number" id="refreshMinutes" min="5" max="1440" step="5">
+      <button id="refreshBtn">Refresh now</button>
+    </div>
+    <div id="marketStatus" class="status">Loading…</div>
+    <p class="muted">Gold is quoted per troy ounce in USD, then converted to your currency with the FX rate. If a live source fails, the extension keeps the last successful price and marks it as stale. You can disable all network sources and enter a manual price for fully offline use.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. Salary model</h2>
+    <p class="muted">Fill any fields you know; blank fields are derived. Hourly time uses <code>hoursPerYear</code>; paycheck and yearly use the chosen frequency.</p>
+    <div class="row">
+      <label for="hourlyRate">Hourly rate</label>
+      <input type="number" id="hourlyRate" min="0" step="0.01">
+      <label for="paycheckAmount">Paycheck amount</label>
+      <input type="number" id="paycheckAmount" min="0" step="0.01">
+    </div>
+    <div class="row">
+      <label for="paycheckFrequency">Paycheck frequency</label>
+      <select id="paycheckFrequency">
+        <option value="weekly">Weekly (52/yr)</option>
+        <option value="biweekly">Biweekly (26/yr)</option>
+        <option value="semimonthly">Semimonthly (24/yr)</option>
+        <option value="monthly">Monthly (12/yr)</option>
+        <option value="bimonthly">Every 2 months (6/yr)</option>
+        <option value="quarterly">Quarterly (4/yr)</option>
+        <option value="yearly">Yearly (1/yr)</option>
+      </select>
+      <label for="yearlySalary">Yearly salary</label>
+      <input type="number" id="yearlySalary" min="0" step="1">
+    </div>
+    <div class="row">
+      <label for="hoursPerYear">Work hours per year</label>
+      <input type="number" id="hoursPerYear" min="1" max="8760" step="10">
+      <label for="hoursPerDay">Work hours per day</label>
+      <input type="number" id="hoursPerDay" min="1" max="24" step="0.5">
+    </div>
+    <div id="salaryPreview" class="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>4. Sites</h2>
+    <div class="row">
+      <label for="deniedSites">Do not annotate on these hosts (one per line)</label>
+    </div>
+    <textarea id="deniedSites" placeholder="bank.example.com"></textarea>
+    <p class="muted">Matching is exact host or subdomain. Useful for banking, medical, or other sensitive pages.</p>
+  </div>
+
+  <div class="card">
+    <h2>5. About the data</h2>
+    <p>Gold Standard makes read-only network requests to the gold and FX endpoints you enable above. No browsing data or page content is sent to those services. Detected prices and conversion math stay in your browser.</p>
+    <p class="muted">Gold: 1 troy ounce = 31.1034768 g. Time conversions assume the salary currency matches your selected currency; foreign-currency prices are converted using the cached FX rates first.</p>
+  </div>
+
+  <script src="lib/core.js"></script>
+  <script src="lib/api.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

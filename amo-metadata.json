@@ -1,0 +1,21 @@
+{
+  "name": {
+    "en-US": "Gold Standard — Gold & Time"
+  },
+  "summary": {
+    "en-US": "See page prices also as decimal gold ounces and work-time equivalents."
+  },
+  "description": {
+    "en-US": "Gold Standard detects prices displayed on web pages and shows them as decimal troy ounces of gold and as fractions of your configured hourly rate, paycheck, or yearly salary. Choose inline badges, tooltips, click-to-reveal chips, a floating panel, or right-click-only conversion. Gold and FX rates come from configurable keyless APIs with cached fallbacks; all settings stay local to your browser."
+  },
+  "categories": {
+    "firefox": ["shopping"]
+  },
+  "license": "GPL-3.0",
+  "homepage": {
+    "en-US": "https://github.com/Bytewheel"
+  },
+  "support_email": {
+    "en-US": "burningserenity@novo-ordo.com"
+  }
+}

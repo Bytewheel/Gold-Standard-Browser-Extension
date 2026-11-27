@@ -1,0 +1,11 @@
+{
+  "name": "gold-standard",
+  "version": "1.0.3",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "Chrome/Firefox extension that shows prices as gold ounces and work-time equivalents.",
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "lint": "web-ext lint --source-dir ."
+  }
+}

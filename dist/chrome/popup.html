@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gold Standard</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>body.popup { width: 340px; }</style>
+</head>
+<body class="popup">
+  <h1>Gold Standard <span class="tag">gold · time</span></h1>
+  <div id="status" class="status">Loading market data…</div>
+
+  <div class="card">
+    <div class="row">
+      <label for="enabled">Annotate prices</label>
+      <input type="checkbox" id="enabled">
+    </div>
+    <div class="row">
+      <label for="displayMode">Show as</label>
+      <select id="displayMode">
+        <option value="inline">Inline suffix</option>
+        <option value="tooltip">Tooltip on hover</option>
+        <option value="chip">Click-to-reveal chip</option>
+        <option value="panel">Floating panel</option>
+        <option value="selection">Selection / right-click only</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="currency">My currency</label>
+      <select id="currency"></select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <label><input type="checkbox" id="showGold"> Gold (oz)</label>
+      <label><input type="checkbox" id="showTime"> Work time</label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="showPaycheck"> Paychecks</label>
+      <label><input type="checkbox" id="showYearly"> % of year</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <input type="text" id="convertInput" placeholder="Try “$120” or “€45.50”" style="flex:1">
+      <button id="convertBtn">Convert</button>
+    </div>
+    <div id="convertResult" class="muted">No conversion yet.</div>
+  </div>
+
+  <div class="row">
+    <button id="refreshBtn">Refresh price</button>
+    <button id="optionsBtn" class="ghost">Full settings</button>
+  </div>
+
+  <script src="lib/core.js"></script>
+  <script src="lib/api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* Gold Standard - injected into web pages */
+.pl-price {
+  --pl-accent: #8a5a00;
+  --pl-ink: #2e240c;
+  --pl-bg: #fff2cf;
+  --pl-border: #a8781f;
+  display: inline;
+  font: inherit;
+  color: inherit;
+}
+
+.pl-original { display: inline; }
+
+.pl-conv {
+  display: inline;
+  margin-left: 0.35em;
+  padding: 0 0.35em;
+  border: 1px solid var(--pl-border);
+  border-radius: 0.35em;
+  background: var(--pl-bg);
+  color: var(--pl-ink);
+  font: 650 0.86em/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  text-shadow: none;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.pl-mode-tooltip {
+  position: relative;
+  border-bottom: 1px dotted var(--pl-accent);
+  cursor: help;
+}
+
+.pl-mode-tooltip .pl-tooltip-content {
+  display: none;
+  position: absolute;
+  z-index: 2147483646;
+  left: 0;
+  top: 1.5em;
+  min-width: 14em;
+  max-width: 26em;
+  padding: 0.5em 0.65em;
+  white-space: pre-line;
+  border: 1px solid var(--pl-border);
+  border-radius: 0.4em;
+  background: #fffaf0;
+  color: #3d3118;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.pl-mode-tooltip:hover .pl-tooltip-content,
+.pl-mode-tooltip:focus .pl-tooltip-content,
+.pl-mode-tooltip:focus-within .pl-tooltip-content { display: block; }
+
+.pl-mode-chip .pl-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  margin-left: 0.25em;
+  padding: 0;
+  border: 1px solid var(--pl-border);
+  border-radius: 50%;
+  background: var(--pl-accent);
+  color: #fff;
+  font: 700 0.72em/1 system-ui, sans-serif;
+  text-transform: lowercase;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+.pl-mode-chip .pl-conv { display: none; }
+.pl-mode-chip.pl-expanded .pl-conv { display: inline; }
+
+.pl-panel {
+  position: fixed;
+  z-index: 2147483647;
+  right: 16px;
+  bottom: 16px;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(60vh, 520px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(168, 107, 0, 0.45);
+  border-radius: 10px;
+  background: #fffdf7;
+  color: #2f2818;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+}
+.pl-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #f4e4bd;
+  border-bottom: 1px solid rgba(168, 107, 0, 0.25);
+}
+.pl-panel-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.pl-panel-body { overflow: auto; padding: 6px 12px 10px; }
+.pl-panel-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dotted rgba(0, 0, 0, 0.12);
+}
+.pl-panel-price { font-weight: 700; white-space: nowrap; }
+.pl-panel-conv { color: #7a5a12; text-align: right; }
+
+.pl-toast {
+  position: fixed;
+  z-index: 2147483647;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 10px 14px;
+  border: 1px solid rgba(168, 107, 0, 0.45);
+  border-radius: 8px;
+  background: #fffdf7;
+  color: #2f2818;
+  font: 13px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  .pl-price {
+    --pl-ink: #fff0c2;
+    --pl-bg: #3a2f18;
+    --pl-border: #d9a93e;
+  }
+  .pl-mode-tooltip .pl-tooltip-content,
+  .pl-panel, .pl-toast {
+    background: #23201a;
+    color: #f3ead6;
+    border-color: rgba(220, 175, 80, 0.45);
+  }
+  .pl-panel-head { background: #3a311f; }
+  .pl-panel-conv { color: #e2bf6a; }
+}
