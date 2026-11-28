@@ -265,12 +265,26 @@
 
   function setupListeners() {
     document.addEventListener('click', function (event) {
-      var chip = event.target.closest ? event.target.closest('.pl-chip') : null;
+      var target = event.target;
+      var chip = target && target.closest ? target.closest('.pl-chip') : null;
       if (chip) {
         event.preventDefault();
         event.stopPropagation();
         var wrap = chip.closest('.pl-price');
         if (wrap) wrap.classList.toggle('pl-expanded');
+        return;
+      }
+      // Touch screens have no hover: tap an annotated price to reveal the
+      // tooltip. Ignore taps on links/form controls that may be inside it.
+      if (settings.displayMode === 'tooltip' && target && target.closest) {
+        var price = target.closest('.pl-mode-tooltip');
+        if (price && !target.closest('a,button,input,select,textarea,label')) {
+          var wasExpanded = price.classList.contains('pl-expanded');
+          Array.prototype.forEach.call(document.querySelectorAll('.pl-mode-tooltip.pl-expanded'), function (el) {
+            el.classList.remove('pl-expanded');
+          });
+          if (!wasExpanded) price.classList.add('pl-expanded');
+        }
       }
     }, true);
 

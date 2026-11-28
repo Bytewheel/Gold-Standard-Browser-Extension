@@ -52,7 +52,8 @@
 }
 .pl-mode-tooltip:hover .pl-tooltip-content,
 .pl-mode-tooltip:focus .pl-tooltip-content,
-.pl-mode-tooltip:focus-within .pl-tooltip-content { display: block; }
+.pl-mode-tooltip:focus-within .pl-tooltip-content,
+.pl-mode-tooltip.pl-expanded .pl-tooltip-content { display: block; }
 
 .pl-mode-chip .pl-chip {
   display: inline-flex;
@@ -148,4 +149,40 @@
   }
   .pl-panel-head { background: #3a311f; }
   .pl-panel-conv { color: #e2bf6a; }
+}
+
+/* ---------------------------------------------------------------- *
+ * Touch / small-screen adjustments (mobile Firefox and Chrome)
+ * ---------------------------------------------------------------- */
+@media (hover: none) {
+  /* Sticky :hover on touch is confusing; tapping toggles .pl-expanded. */
+  .pl-mode-tooltip:hover .pl-tooltip-content { display: none; }
+  .pl-mode-tooltip.pl-expanded .pl-tooltip-content,
+  .pl-mode-tooltip:focus-within .pl-tooltip-content { display: block; }
+  .pl-mode-tooltip.pl-expanded .pl-tooltip-content {
+    position: fixed;
+    left: 50%;
+    top: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    max-width: calc(100vw - 32px);
+  }
+  .pl-chip { min-width: 1.6em; min-height: 1.6em; }
+}
+
+@media (max-width: 600px) {
+  .pl-conv { font-size: 0.8em; white-space: normal; }
+  .pl-panel {
+    right: calc(8px + env(safe-area-inset-right, 0px));
+    left: calc(8px + env(safe-area-inset-left, 0px));
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: 72vh;
+  }
+  .pl-panel-row { flex-wrap: wrap; }
+  .pl-panel-conv { text-align: left; }
+  .pl-toast {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    font-size: 12px;
+  }
 }

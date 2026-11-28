@@ -22,6 +22,7 @@
     "scripts": [
       "lib/core.js",
       "lib/api.js",
+      "lib/market.js",
       "background.js"
     ],
     "service_worker": "background.js"

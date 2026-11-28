@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a86b00">
+  <meta name="description" content="Convert prices to gold ounces and work time. Works on mobile Firefox and Chrome, no extension required.">
+  <title>Gold Standard — mobile web app</title>
+  <link rel="manifest" href="web.manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app">
+  <header class="app-head">
+    <h1>Gold Standard <span class="tag">gold · time</span></h1>
+    <p class="muted">See prices as gold ounces and work time. Everything runs locally in your browser; no page content is sent anywhere.</p>
+  </header>
+
+  <div id="status" class="status">Loading market data…</div>
+
+  <section class="card">
+    <h2>Convert an amount</h2>
+    <label for="convertInput" class="muted">Paste prices, a receipt, or text you shared to this app</label>
+    <textarea id="convertInput" rows="3" placeholder="Try “$19.99, €120.50, USD 1,234.56”"></textarea>
+    <div class="app-actions">
+      <button id="convertBtn" class="primary">Convert</button>
+      <button id="clearBtn" class="ghost">Clear</button>
+    </div>
+    <div id="convertResult" class="result muted">No conversion yet.</div>
+  </section>
+
+  <section class="card">
+    <h2>Annotate any page (bookmarklet)</h2>
+    <p class="muted">Works in mobile Firefox and mobile Chrome — no extension needed. Create a bookmark, paste the generated link as its address, then tap the bookmark on any page. Prices get badges right in the page.</p>
+    <details id="bookmarkletHelp">
+      <summary>Step-by-step install</summary>
+      <ol>
+        <li>Set your currency and salary below, then refresh the gold price.</li>
+        <li>Tap <strong>Generate bookmarklet</strong> and copy the link.</li>
+        <li>Android Chrome/Firefox: bookmark this app page, edit that bookmark, and replace its address with the copied link. Desktop: drag the link to your bookmarks bar.</li>
+        <li>Open a shopping page and tap the bookmark. A small <strong>GS</strong> button lets you pause annotations or refresh.</li>
+      </ol>
+    </details>
+    <div class="app-actions">
+      <button id="generateBtn" class="primary">Generate bookmarklet</button>
+      <button id="copyBookmarkletBtn" class="ghost" disabled>Copy link</button>
+    </div>
+    <textarea id="bookmarkletOut" rows="3" readonly placeholder="Your personalized javascript: link appears here"></textarea>
+    <p class="muted">Prefer a userscript manager (Tampermonkey / Violentmonkey on desktop or Firefox Android)? <a href="gold-standard.user.js">Install the userscript</a> instead.</p>
+  </section>
+
+  <section class="card">
+    <details id="settingsDetails">
+      <summary><strong>Settings</strong> — currency, salary, display mode</summary>
+      <div class="row">
+        <label for="enabled">Annotate prices</label>
+        <input type="checkbox" id="enabled">
+      </div>
+      <div class="row">
+        <label for="displayMode">Show as</label>
+        <select id="displayMode">
+          <option value="inline">Inline suffix</option>
+          <option value="chip">Click-to-reveal chip</option>
+          <option value="panel">Floating panel</option>
+          <option value="tooltip">Tap to reveal tooltip</option>
+          <option value="selection">No auto-annotation</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="currency">My currency</label>
+        <select id="currency"></select>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="showGold"> Gold (oz)</label>
+        <label><input type="checkbox" id="showGrams"> Grams</label>
+        <label><input type="checkbox" id="showTime"> Work time</label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="showPaycheck"> Paychecks</label>
+        <label><input type="checkbox" id="showYearly"> % of year</label>
+        <label><input type="checkbox" id="detectBareLabels"> Bare labels</label>
+      </div>
+      <div class="row">
+        <label for="timeStyle">Time format</label>
+        <select id="timeStyle">
+          <option value="smart">Smart</option>
+          <option value="hms">Hours + minutes</option>
+          <option value="decimal">Decimal hours</option>
+          <option value="workdays">Work days</option>
+        </select>
+        <label for="goldDecimals">Gold decimals</label>
+        <input type="number" id="goldDecimals" min="0" max="8" step="1">
+      </div>
+      <div class="row">
+        <label for="hourlyRate">Hourly rate</label>
+        <input type="number" id="hourlyRate" min="0" step="0.01">
+        <label for="paycheckAmount">Paycheck</label>
+        <input type="number" id="paycheckAmount" min="0" step="0.01">
+      </div>
+      <div class="row">
+        <label for="paycheckFrequency">Paycheck frequency</label>
+        <select id="paycheckFrequency">
+          <option value="weekly">Weekly</option>
+          <option value="biweekly">Biweekly</option>
+          <option value="semimonthly">Semimonthly</option>
+          <option value="monthly">Monthly</option>
+          <option value="bimonthly">Every 2 months</option>
+          <option value="quarterly">Quarterly</option>
+          <option value="yearly">Yearly</option>
+        </select>
+        <label for="yearlySalary">Yearly salary</label>
+        <input type="number" id="yearlySalary" min="0" step="1">
+      </div>
+      <div class="row">
+        <label for="manualGoldPriceUsd">Manual gold price (USD/oz)</label>
+        <input type="number" id="manualGoldPriceUsd" min="0" step="0.01" placeholder="e.g. 3650">
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="gp_goldApi"> gold-api.com</label>
+        <label><input type="checkbox" id="gp_currencyApi"> currency-api</label>
+        <label><input type="checkbox" id="gp_manual"> Manual fallback</label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="fxp_frankfurter"> frankfurter.dev</label>
+        <label><input type="checkbox" id="fxp_erApi"> open.er-api.com</label>
+        <label><input type="checkbox" id="fxp_currencyApi"> currency-api FX</label>
+      </div>
+      <div class="row">
+        <label for="deniedSites">Do not annotate these hosts (one per line)</label>
+        <textarea id="deniedSites" rows="2" placeholder="bank.example.com"></textarea>
+      </div>
+      <div class="app-actions">
+        <button id="saveBtn" class="primary">Save settings</button>
+        <button id="resetBtn" class="ghost">Reset</button>
+        <button id="refreshBtn" class="ghost">Refresh price</button>
+      </div>
+      <div id="savedNote" class="muted"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Install as an app</h2>
+    <p class="muted">On Android Chrome: menu → <strong>Add to Home screen</strong>. On Firefox Android: menu → <strong>Install app</strong> (or Add to Home Screen). Then share text to Gold Standard to convert it instantly. Works offline once loaded.</p>
+  </section>
+
+  <script src="lib/core.js"></script>
+  <script src="lib/market.js"></script>
+  <script src="lib/standalone.js"></script>
+  <script src="lib/mobile-bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
